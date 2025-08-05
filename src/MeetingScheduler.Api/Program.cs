@@ -1,4 +1,8 @@
+using MeetingScheduler.Infrastructure;
+
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddInfrastructureServices();
 
 builder.Services.AddOpenApi();
 

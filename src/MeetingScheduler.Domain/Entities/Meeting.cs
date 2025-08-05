@@ -8,5 +8,5 @@ public class Meeting
 
     public DateTime EndTime { get; set; }
 
-    public ICollection<MeetingUser> MeetingUsers { get; set; } = [];
+    public ICollection<int> ParticipantIds { get; set; } = [];
 }
