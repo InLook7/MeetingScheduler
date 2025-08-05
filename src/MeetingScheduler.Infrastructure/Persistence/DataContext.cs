@@ -1,4 +1,5 @@
 using MeetingScheduler.Domain.Entities;
+using MeetingScheduler.Application.Common.Interfaces;
 
 namespace MeetingScheduler.Infrastructure.Persistence;
 

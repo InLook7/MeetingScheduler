@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using MeetingScheduler.Infrastructure.Persistence;
+using MeetingScheduler.Application.Common.Interfaces;
 
 namespace MeetingScheduler.Infrastructure;
 

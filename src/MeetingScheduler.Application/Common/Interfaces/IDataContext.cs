@@ -1,6 +1,6 @@
 using MeetingScheduler.Domain.Entities;
 
-namespace MeetingScheduler.Infrastructure.Persistence;
+namespace MeetingScheduler.Application.Common.Interfaces;
 
 public interface IDataContext
 {
