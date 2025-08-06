@@ -18,6 +18,6 @@ public static class MeetingEndpoints
     {
         var result = await mediator.Send(request);
 
-        return TypedResults.Created();
+        return TypedResults.Created(string.Empty, result);
     }
 }

@@ -18,7 +18,7 @@ public static class UserEndpoints
         CreateUserCommand request,
         IMediator mediator)
     {
-        var result = await mediator.Send(request);
+        await mediator.Send(request);
 
         return TypedResults.Created();
     }
