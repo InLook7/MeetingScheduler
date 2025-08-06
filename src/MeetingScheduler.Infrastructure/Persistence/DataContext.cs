@@ -45,13 +45,25 @@ public class DataContext : IDataContext
             .Where(m => m.ParticipantIds.Contains(userId))
             .ToList();
     }
-    
+
     public List<Meeting> GetMeetingsForUsers(DateTime earliestStart, DateTime latestEnd, List<int> participantIds)
     {
         return _meetings
             .Where(m => m.ParticipantIds.Any(id => participantIds.Contains(id))
                 && m.EndTime > earliestStart
                 && m.StartTime < latestEnd)
+            .ToList();
+    }
+
+    public User? GetUserById(int userId)
+    {
+        return _users.FirstOrDefault(u => u.Id == userId);
+    }
+
+    public List<User> GetUsersByIds(List<int> userIds)
+    {
+        return _users
+            .Where(u => userIds.Contains(u.Id))
             .ToList();
     }
 }

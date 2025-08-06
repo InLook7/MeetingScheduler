@@ -11,4 +11,8 @@ public interface IDataContext
     List<Meeting> GetMeetingsByUser(int userId);
 
     List<Meeting> GetMeetingsForUsers(DateTime earliestStart, DateTime latestEnd, List<int> participantIds);
+
+    User? GetUserById(int userId);
+
+    List<User> GetUsersByIds(List<int> userIds);
 }

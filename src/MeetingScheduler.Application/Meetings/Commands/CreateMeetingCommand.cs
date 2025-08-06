@@ -1,5 +1,6 @@
 using Mediator;
 using MeetingScheduler.Application.Common.Dtos;
+using MeetingScheduler.Application.Common.Exceptions;
 using MeetingScheduler.Application.Common.Interfaces;
 using MeetingScheduler.Application.Common.Mappings;
 
@@ -22,6 +23,12 @@ public class CreateMeetingHandler : IRequestHandler<CreateMeetingCommand, Meetin
 
     public async ValueTask<MeetingDto> Handle(CreateMeetingCommand request, CancellationToken cancellationToken)
     {
+        var users = _context.GetUsersByIds(request.ParticipantIds);
+        if (users.Count != request.ParticipantIds.Count)
+        {
+            throw new ValidationException("One or more participants do not exist.");
+        }
+
         var duration = TimeSpan.FromMinutes(request.DurationMinutes);
         var current = request.EarliestStart;
 
@@ -46,6 +53,6 @@ public class CreateMeetingHandler : IRequestHandler<CreateMeetingCommand, Meetin
             return proposed.ToMeetingDto();
         }
 
-        throw new InvalidOperationException("No available time slot found.");
+        throw new NoAvailableTimeSlotException("No available time slot found.");
     }
 }

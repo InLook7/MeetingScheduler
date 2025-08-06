@@ -1,5 +1,6 @@
 using Mediator;
 using MeetingScheduler.Application.Common.Dtos;
+using MeetingScheduler.Application.Common.Exceptions;
 using MeetingScheduler.Application.Common.Interfaces;
 using MeetingScheduler.Application.Common.Mappings;
 
@@ -18,6 +19,12 @@ public class GetMeetingsByUserHandler : IRequestHandler<GetMeetingsByUserQuery, 
 
     public async ValueTask<IEnumerable<MeetingDto>> Handle(GetMeetingsByUserQuery request, CancellationToken cancellationToken)
     {
+        var user = _context.GetUserById(request.UserId);
+        if (user == null)
+        {
+            throw new NotFoundException($"User with ID: {request.UserId} does not exist.");
+        }
+
         var meetings = _context.GetMeetingsByUser(request.UserId);
 
         return meetings.ToMeetingDtos();

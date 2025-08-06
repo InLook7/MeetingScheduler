@@ -2,6 +2,7 @@ using Scalar.AspNetCore;
 using MeetingScheduler.Api.Endpoints;
 using MeetingScheduler.Application;
 using MeetingScheduler.Infrastructure;
+using MeetingScheduler.Api.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,6 +18,8 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
     app.MapScalarApiReference();
 }
+
+app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 app.MapUserEndpoints();
 app.MapMeetingEndpoints();
