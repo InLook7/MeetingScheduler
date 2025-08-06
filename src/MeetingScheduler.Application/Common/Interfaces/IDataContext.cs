@@ -9,4 +9,6 @@ public interface IDataContext
     Meeting CreateMeeting(DateTime startTime, DateTime endTime, List<int> participantIds);
 
     List<Meeting> GetMeetingsByUser(int userId);
+
+    List<Meeting> GetMeetingsForUsers(DateTime earliestStart, DateTime latestEnd, List<int> participantIds);
 }

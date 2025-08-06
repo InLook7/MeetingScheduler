@@ -6,8 +6,9 @@ using MeetingScheduler.Application.Common.Mappings;
 namespace MeetingScheduler.Application.Meetings.Commands;
 
 public record CreateMeetingCommand(
-    DateTime StartTime,
-    DateTime EndTime,
+    int DurationMinutes,
+    DateTime EarliestStart,
+    DateTime LatestEnd,
     List<int> ParticipantIds) : IRequest<MeetingDto>;
 
 public class CreateMeetingHandler : IRequestHandler<CreateMeetingCommand, MeetingDto>
@@ -21,11 +22,30 @@ public class CreateMeetingHandler : IRequestHandler<CreateMeetingCommand, Meetin
 
     public async ValueTask<MeetingDto> Handle(CreateMeetingCommand request, CancellationToken cancellationToken)
     {
-        var meeting = _context.CreateMeeting(
-            request.StartTime,
-            request.EndTime,
-            request.ParticipantIds);
+        var duration = TimeSpan.FromMinutes(request.DurationMinutes);
+        var current = request.EarliestStart;
 
-        return meeting.ToMeetingDto();
+        var meetings = _context.GetMeetingsForUsers(request.EarliestStart, request.LatestEnd, request.ParticipantIds);
+
+        foreach (var meeting in meetings)
+        {
+            if (current + duration <= meeting.StartTime)
+            {
+                var slot = _context.CreateMeeting(current, current + duration, request.ParticipantIds);
+                return slot.ToMeetingDto();
+            }
+
+            if (meeting.EndTime > current)
+                current = meeting.EndTime;
+        }
+
+        // back-to-back meetings
+        if (current + duration <= request.LatestEnd)
+        {
+            var proposed = _context.CreateMeeting(current, current + duration, request.ParticipantIds);
+            return proposed.ToMeetingDto();
+        }
+
+        throw new InvalidOperationException("No available time slot found.");
     }
 }

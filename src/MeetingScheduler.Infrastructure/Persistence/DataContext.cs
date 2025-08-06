@@ -10,7 +10,7 @@ public class DataContext : IDataContext
 
     private int _nextUserId = 1;
     private int _nextMeetingId = 1;
-    
+
     public User CreateUser(string name)
     {
         var user = new User
@@ -43,7 +43,15 @@ public class DataContext : IDataContext
     {
         return _meetings
             .Where(m => m.ParticipantIds.Contains(userId))
-            .OrderBy(m => m.StartTime)
+            .ToList();
+    }
+    
+    public List<Meeting> GetMeetingsForUsers(DateTime earliestStart, DateTime latestEnd, List<int> participantIds)
+    {
+        return _meetings
+            .Where(m => m.ParticipantIds.Any(id => participantIds.Contains(id))
+                && m.EndTime > earliestStart
+                && m.StartTime < latestEnd)
             .ToList();
     }
 }
