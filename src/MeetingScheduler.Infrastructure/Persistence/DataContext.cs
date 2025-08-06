@@ -52,6 +52,7 @@ public class DataContext : IDataContext
             .Where(m => m.ParticipantIds.Any(id => participantIds.Contains(id))
                 && m.EndTime > earliestStart
                 && m.StartTime < latestEnd)
+            .OrderBy(m => m.StartTime)
             .ToList();
     }
 
